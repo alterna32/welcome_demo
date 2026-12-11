@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome-курс — демо-версия</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#22382d;background:#dae9df}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #248566;outline-offset:2px}
+#frame{position:fixed;inset:0;overflow:hidden;background:#dcebe1}#stage{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:top left;background:#eaf2e9;overflow:hidden}
+header{height:80px;padding:0 34px;display:flex;align-items:center;gap:15px;background:#fffcf5;border-bottom:1px solid #dce5d9}.logo{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#20634f;color:#fff;font-size:27px}.brand{min-width:0;flex:1}.brand strong{font-size:21px}.brand small{display:block;color:#69796d;font-size:12px;margin-top:3px}.metrics{display:flex;gap:10px;align-items:center}.metric{white-space:nowrap;border-radius:12px;background:#e9f3e8;padding:10px 14px;font-size:13px;font-weight:bold}.metric b{font-size:18px;color:#21614d}.button{border:0;border-radius:11px;background:#23644f;color:#fff;padding:11px 16px;font-weight:700;white-space:nowrap}.button.secondary{background:#e5eee7;color:#245943}.button.warning{background:#fff0d7;color:#765110}.button:disabled{opacity:.55;cursor:default}
+main{height:820px;padding:20px 30px 25px;display:grid;grid-template-columns:370px minmax(0,1fr);gap:18px}.panel{border:1px solid #d5e1d0;border-radius:20px;background:#fffdf7;box-shadow:0 8px 24px #163e2610;overflow:hidden}.scene{position:relative;background:linear-gradient(#badfdc 0 52%,#8fc477 52% 100%)}.sun{position:absolute;top:58px;right:50px;width:85px;height:85px;border-radius:50%;background:#fff0ab}.hill{position:absolute;top:278px;left:-120px;width:410px;height:260px;border-radius:50%;background:#76ac70}.hill.second{left:175px;top:323px;background:#80b873}.road{position:absolute;bottom:-65px;left:30px;width:320px;height:510px;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:#d8b797}.arch{position:absolute;top:265px;left:104px;width:162px;height:200px;border:18px solid #98664c;border-bottom:0;border-radius:90px 90px 0 0}.arch:after{position:absolute;content:'ДОБРО ПОЖАЛОВАТЬ';top:26px;left:-12px;white-space:nowrap;font-size:9px;font-weight:bold;color:#4e3221}.figure{position:absolute;top:510px;left:166px;width:48px;height:70px;border-radius:20px 20px 10px 10px;background:#266b55}.figure:before{content:'';position:absolute;left:11px;top:-25px;width:28px;height:28px;border-radius:50%;background:#edcaaa}.guide{position:absolute;top:430px;left:70px;font-size:42px}.scene-caption{position:absolute;left:18px;right:18px;bottom:24px;border-radius:13px;padding:15px 18px;background:#fffdf4f2;border:1px solid #d8e7d2;font-size:15px;line-height:1.45;min-height:92px;display:flex;align-items:center}
+#view{padding:25px 28px;min-width:0;display:flex;flex-direction:column}.eyebrow{color:#537d60;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}h1,h2,p{margin-top:0}h2{font-size:30px;margin:9px 0 8px;line-height:1.18;overflow-wrap:anywhere}p.lead{font-size:15px;line-height:1.45;color:#5a6b5d;margin:0 0 20px;flex-shrink:0}.pill{border-radius:10px;background:#eaf3e8;padding:8px 11px;font-size:13px;font-weight:bold;color:#296546;white-space:nowrap}.back{align-self:flex-start;margin-bottom:22px;flex-shrink:0}
+.cover{display:flex;flex:1;flex-direction:column;justify-content:center;max-width:700px;margin:0 auto;width:100%}.cover h2{font-size:44px;margin-bottom:15px}.cover p{font-size:19px;line-height:1.55;color:#5c6e5e}.cover .button{align-self:flex-start;margin:8px 0 30px}.note{border:1px solid #f1cf90;background:#fff4dd;color:#745421;border-radius:13px;padding:12px 15px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.streets{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:14px}.street,.hut,.person{border:1px solid #d6e4d3;border-radius:16px;background:#fff;color:#20392a;text-align:left;min-width:0;min-height:0}.street:hover,.hut:hover,.person:not(:disabled):hover{border-color:#2c7e5d;background:#f2f9f0}.street{padding:18px 21px;display:flex;flex-direction:column;justify-content:space-between;gap:9px}.street strong{font-size:20px;line-height:1.2;overflow-wrap:anywhere}.street span{font-size:14px;color:#657769}.street em{font-style:normal;color:#27825a;font-size:13px;font-weight:bold}
+.huts{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}.hut{padding:18px;display:flex;flex-direction:column;justify-content:space-between}.hut .house{font-size:42px;line-height:1}.hut strong{font-size:18px;line-height:1.2;overflow-wrap:anywhere}.hut small{color:#637466;font-size:13px}.hut.done,.person.done{background:#e6f6e7;border-color:#a9d8a9}.community{padding:12px 15px;background:#eaf1e7;border-radius:12px;font-size:14px;line-height:1.45;margin-bottom:14px;flex-shrink:0;overflow-wrap:anywhere}.people{height:376px;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);grid-template-rows:none;gap:12px;margin-bottom:14px;flex-shrink:0;overflow:visible}.person{padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px}.person .avatar{font-size:39px;line-height:1}.person strong{font-size:14px}.person small{font-size:12px;color:#66776b}.person:disabled{cursor:default}.roomnote{margin-top:auto}
+.overlay{position:absolute;inset:0;background:#163126ac;display:flex;align-items:center;justify-content:center;z-index:3}.hidden{display:none!important}.dialog{width:790px;max-height:790px;overflow:hidden;border-radius:23px;background:#fffcf5;padding:30px 35px;box-shadow:0 18px 65px #001b1450}.dialog h2{font-size:26px;margin:0 0 12px}.dialog p{font-size:16px;line-height:1.55;color:#33483a}.dialog .actions{display:flex;justify-content:flex-end;margin-top:20px}.issues{display:grid;gap:10px}.issues .note{font-size:14px}
+/* Быстродействие показывается в существующем диалоге, без постоянной нижней панели. */
+.quick-question{font-size:19px;font-weight:700;line-height:1.45;margin:14px 0}.quick-options{display:grid;gap:11px}.quick-options .button{text-align:left;white-space:normal}.quick-options .button:disabled{opacity:.65}.quick-timer{font-weight:700;color:#765110;margin:0 0 14px}
+/* Все заголовки и подписи локаций остаются в границах карточек десктопной сцены. */
+.topline>div{min-width:0}.topline .pill{flex-shrink:0}.street strong,.street span,.street em,.hut strong,.hut small,.community,.scene-caption{overflow-wrap:anywhere;word-break:normal}.street{min-height:0}.street strong{font-size:18px}.street:disabled{opacity:.48;cursor:not-allowed;background:#eef0eb}.street span,.street em{line-height:1.2}.hut{min-height:0}.people{max-width:100%}
+/* Карточки сотрудников: фото/имя в закрытом виде, три поля в открытом; несколько карточек открыты одновременно. */
+.person{cursor:pointer}.person.expanded{align-items:stretch;justify-content:flex-start;gap:3px;padding:9px 10px;min-height:0;overflow-y:auto;overscroll-behavior:contain}.person.expanded .avatar{font-size:11px;line-height:1.15}.person.expanded strong{font-size:12px;line-height:1.15}.person .profile{display:block;text-align:left;font-size:11px;line-height:1.2;overflow-wrap:anywhere}.person .profile b{display:block;color:#365344}.person .profile span{display:block;color:#6b7368}.person .avatar{color:#617c6c;background:#edf2eb;border:1px dashed #a3bba8;border-radius:12px;min-width:48px;min-height:48px;display:grid;place-items:center;font-size:15px;line-height:1.1}.person.expanded .avatar{min-height:24px;min-width:0;font-size:11px;border-radius:6px}.person small{line-height:1.1}
+/* Дружественная кабинет: короткое неблокирующее уведомление рядом с названием здания. */
+.friend-toast{display:inline-block;margin-top:5px;padding:6px 10px;border-radius:9px;background:#e4f5e4;color:#276443;font-size:12px;font-weight:700;line-height:1.25}
+.street:disabled{opacity:.45;cursor:not-allowed;background:#eef1ec;border-color:#dce2d9}.street:disabled:hover{border-color:#dce2d9;background:#eef1ec}
+
+
+</style>
+<style id="command-center-theme">
+@import url('Шрифты-курса.css');
+:root{font-family:'IBM Plex Sans',sans-serif;background:#081B2B;color:#F0F9FF;color-scheme:dark}#frame,#stage{background:#081B2B}header{background:#081B2B;border-color:#31536C;padding:0 32px;gap:16px}.logo{background:#103349;color:#57DEFF;border:1px solid #31536C;border-radius:6px}.brand strong{font:400 20px/28px 'Russo One',sans-serif}.brand small{color:#B0C9DD;font-size:12px;line-height:18px}.metrics{gap:8px}.metric{background:#103349;border:1px solid #31536C;border-radius:6px;padding:8px 12px;font-size:12px;font-weight:500}.metric b{color:#57DEFF}main{padding:24px 32px 32px;gap:24px;grid-template-columns:336px minmax(0,1fr)}.panel{background:#0C263A;border:1px solid #31536C;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.22)}#view{padding:24px;overflow-y:auto;scrollbar-color:#60849C #103349}h2{font:400 28px/36px 'IBM Plex Sans',sans-serif;margin:8px 0}.cover h2{font:400 40px/48px 'Russo One',sans-serif;margin:16px 0 24px}.cover p,.dialog p,p.lead{font:400 16px/24px 'IBM Plex Sans',sans-serif;color:#B0C9DD}.cover p{margin-bottom:24px}.cover .button{margin:8px 0 32px}.eyebrow{color:#57DEFF;font-size:12px;line-height:18px;font-weight:500;letter-spacing:1px}.button{min-height:44px;padding:12px 20px;border:1px solid #57DEFF;border-radius:6px;background:#57DEFF;color:#081B2B;font:500 16px/24px 'IBM Plex Sans',sans-serif}.button.secondary,.button.warning{background:transparent;color:#57DEFF;border-color:#60849C}.button:hover:not(:disabled){background:#91EAFF;color:#081B2B}.button:disabled{opacity:.5;box-shadow:none}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #57DEFF;outline-offset:2px}.back{margin-bottom:24px}.pill,.community,.friend-toast,.note{background:#103349;color:#B0C9DD;border:1px solid #31536C;border-radius:6px;font-size:12px;line-height:18px;font-weight:400;padding:16px}.pill{padding:8px 12px;font-weight:500}.community{font-size:16px;line-height:24px;margin-bottom:24px}.friend-toast{color:#57DEFF;padding:8px 12px}.note{border-color:#60849C}.streets{gap:16px;flex:1 0 560px;grid-template-rows:repeat(3,minmax(176px,1fr))}.street,.hut{background:#103349;color:#F0F9FF;border:1px solid #31536C;border-radius:6px;padding:24px;gap:16px}.street strong,.hut strong{font:400 18px/26px 'Russo One',sans-serif;white-space:normal;overflow-wrap:anywhere}.street span,.hut small{color:#B0C9DD;font-size:12px;line-height:18px}.street em{color:#57DEFF;font-size:12px;line-height:18px;font-weight:500}.street:not(:disabled){border:2px solid #57DEFF;padding:23px}.street:hover:not(:disabled),.hut:hover{background:#16435B;border-color:#57DEFF}.street:disabled,.street:disabled:hover{background:#0E293C;color:#B0C9DD;border-color:#31536C;opacity:1}.street:disabled em{color:#B0C9DD}.huts{gap:16px;flex:1 0 400px;grid-template-rows:repeat(2,minmax(192px,1fr))}.hut .house{color:#57DEFF}.hut.done{background:#103349;border:2px solid #57DEFF;padding:23px}.people{height:auto;min-height:376px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(240px,auto);gap:16px;margin-bottom:24px;flex-shrink:0}.person,.person.done{background:#F3F9FD;color:#17364D;border:1px solid #B9E1EF;border-radius:16px;padding:24px;gap:8px;box-shadow:0 8px 24px rgba(23,54,77,.10);font-family:'Golos Text',sans-serif;color-scheme:light}.person:not(:disabled):hover{background:#FFF;border-color:#007C91}.person:focus-visible{outline-color:#007C91}.person.done{border:2px solid #007C91;padding:23px}.person strong,.person.expanded strong{font:500 18px/24px 'Exo 2',sans-serif;overflow-wrap:anywhere;white-space:normal}.person small{font:400 12px/18px 'Golos Text',sans-serif;color:#526A7B}.person .avatar,.person.expanded .avatar{background:#E5F4FA;border:1px solid #B9E1EF;color:#526A7B;border-radius:12px;min-width:64px;min-height:64px;font:400 12px/18px 'Golos Text',sans-serif;overflow:hidden}.person.expanded{padding:24px;gap:8px;overflow:visible}.person.expanded.done{padding:23px}.person .profile{font:400 16px/24px 'Golos Text',sans-serif}.person .profile b{font-weight:500;color:#17364D;margin-top:16px}.person .profile span{color:#526A7B}.overlay{background:rgba(3,15,26,.84);padding:24px}.dialog{background:#0C263A;color:#F0F9FF;border:1px solid #31536C;border-radius:6px;padding:24px;max-height:calc(100% - 48px);overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.22)}.dialog h2{font:400 28px/36px 'IBM Plex Sans',sans-serif}.dialog .actions{margin-top:24px;gap:16px}.quick-question{font-size:20px;line-height:28px}.quick-options{background:#103349;padding:24px;border:1px solid #31536C;border-radius:6px;gap:16px}.quick-timer{color:#57DEFF}
+.scene{background:linear-gradient(180deg,#0C293F,#081B2B)}.scene:before{content:'';position:absolute;inset:290px -150px -70px;background:repeating-linear-gradient(90deg,transparent 0 47px,#57DEFF18 48px 49px),repeating-linear-gradient(0deg,transparent 0 47px,#57DEFF18 48px 49px);transform:perspective(360px) rotateX(48deg);pointer-events:none}.sun{top:64px;right:48px;width:72px;height:72px;background:transparent;border:1px solid #57DEFF;box-shadow:0 0 32px #49DAFF20,inset 0 0 24px #49DAFF15}.hill,.hill.second{top:192px;left:24px;width:72px;height:200px;border-radius:6px 6px 0 0;border:1px solid #31536C;background:repeating-linear-gradient(0deg,transparent 0 23px,#57DEFF30 24px 25px),#103349}.hill.second{left:240px;top:232px;width:64px;height:160px}.road{left:16px;bottom:90px;width:300px;height:380px;background:#57DEFF10}.arch{left:86px;top:248px;width:164px;height:200px;border:8px double #57DEFF;border-bottom:0;border-radius:6px 6px 0 0;box-shadow:0 0 24px #49DAFF18}.arch:after{top:24px;left:-24px;font:500 12px/18px 'IBM Plex Sans',sans-serif;color:#F0F9FF;padding:8px;background:#103349;border:1px solid #31536C}.figure{left:146px;top:488px;background:#103349;border:1px solid #57DEFF;box-shadow:0 0 24px #49DAFF20}.figure:before{background:#103349;border:1px solid #57DEFF}.guide{left:64px;top:424px;padding:8px;border:1px solid #57DEFF;border-radius:6px;background:#103349;font-size:32px}.scene-caption{left:16px;right:16px;bottom:24px;background:#103349;color:#F0F9FF;border:1px solid #31536C;border-radius:6px;padding:16px;font-size:16px;line-height:24px}
+@media(max-width:800px){html,body{height:auto;min-height:100%;overflow:auto}#frame{position:relative;overflow:visible;min-height:100vh}#stage{position:relative!important;width:100%!important;height:auto!important;min-height:100vh;transform:none!important;left:0!important;top:0!important;overflow:visible}header{height:auto;min-height:80px;padding:16px;flex-wrap:wrap}.brand{flex-basis:calc(100% - 64px)}.metrics{flex-wrap:wrap;width:100%}main{height:auto;display:flex;flex-direction:column;padding:16px;gap:24px}.scene{min-height:240px}.scene .hill,.scene .road,.scene .arch,.scene .figure,.scene .guide{display:none}.scene-caption{right:104px}#view{min-height:560px;padding:16px}.cover h2{font-size:32px;line-height:40px}h2,.dialog h2{font-size:24px;line-height:32px}.streets,.huts,.people{flex:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto}.street,.hut{min-height:192px;padding:16px}.street:not(:disabled),.hut.done{padding:15px}.topline{flex-wrap:wrap}.overlay{position:fixed;padding:16px;z-index:2200}.dialog{width:100%;max-height:calc(100dvh - 32px)}}@media(max-width:480px){.streets,.huts,.people{grid-template-columns:1fr}.brand strong{font-size:16px}.scene-caption{right:16px}.scene .sun{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style id="cover-campus-background">
+/* S01: фон встроен в HTML; источник https://ibb.co/15MjhNm */
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]){background:#081B2B url("Изображения/Фон-01.png") center center / cover no-repeat}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) header{background:rgba(8,27,43,.94)}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) main{display:flex;justify-content:flex-end;align-items:center}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .scene{display:none}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) #view{flex:0 1 580px;max-width:100%;max-height:100%;background:rgba(8,27,43,.94);padding:32px}
+@media(max-width:800px){#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) main{min-height:calc(100vh - 160px);justify-content:center}#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) #view{flex:auto;width:100%;min-height:0;padding:24px}#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]){background-position:center top}}
+</style>
+
+<style id="single-employee-room-background">
+/* S04/S05: только кабинеты с одной отображаемой карточкой. Источник https://ibb.co/TqNLYbWh */
+#stage[data-screen="room"][data-single-employee="true"]{background:#081B2B url("Изображения/Кабинет-01.jpg") center center / cover no-repeat}
+#stage[data-single-employee="true"] header{background:rgba(8,27,43,.94)}
+#stage[data-single-employee="true"] main{display:flex;justify-content:flex-end;align-items:center}
+#stage[data-single-employee="true"] .scene{display:none}
+#stage[data-single-employee="true"] #view{flex:0 1 520px;max-width:100%;max-height:100%;background:rgba(8,27,43,.94)}
+#stage[data-single-employee="true"] .people{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;min-height:240px}
+@media(max-width:800px){#stage[data-single-employee="true"] main{min-height:calc(100vh - 160px);justify-content:center}#stage[data-single-employee="true"] #view{flex:auto;width:100%;min-height:0}#stage[data-single-employee="true"]{background-position:center top}}
+</style>
+
+<style id="campus-hotspots-style">
+/* Первый экран совмещает иллюстрацию шести зданий и переходы к этажам. */
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) main{display:block;position:relative;padding:0;height:820px}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) #view{position:absolute;left:24px;right:24px;bottom:14px;z-index:3;width:auto;max-width:none;min-height:0;max-height:125px;overflow:hidden;flex:none;padding:14px 19px;background:rgba(8,27,43,.96);border:1px solid #31536C;border-radius:8px;box-shadow:0 8px 20px #071522aa}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .cover-welcome{display:grid;gap:3px;line-height:1.35}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .cover-welcome strong{font:400 18px/23px 'Russo One',sans-serif;color:#F0F9FF}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .cover-welcome p{margin:0;font-size:13px;line-height:19px;color:#D3EAF3}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .cover-welcome .cover-feedback{color:#FFDB8A;font-weight:700}
+#stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .campus-hotspots{display:block}
+.campus-hotspots{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+.campus-hotspot{position:absolute;pointer-events:auto;display:block;background:transparent;border:2px solid transparent;border-radius:15px;color:#fff;text-align:left;padding:10px;transition:background .15s,border-color .15s,box-shadow .15s;cursor:pointer}
+.campus-hotspot .campus-floor{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:7px 9px;border-radius:5px;border:1px solid #57DEFF;background:rgba(8,27,43,.91);box-shadow:0 2px 8px #0715228c;font:500 13px/18px 'IBM Plex Sans',sans-serif;color:#F0F9FF}
+.campus-hotspot[data-status="locked"] .campus-floor{border-color:#8796a9;background:rgba(8,27,43,.84);color:#C2CCD5}
+.campus-hotspot[data-status="done"] .campus-floor{border-color:#94F3C3;color:#B9FFE2}
+.campus-hotspot:hover,.campus-hotspot:focus-visible{outline:none;background:rgba(10,50,71,.20);border-color:#57DEFF;box-shadow:inset 0 0 28px rgba(87,222,255,.18),0 0 16px rgba(87,222,255,.22)}
+.campus-hotspot:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Области заданы относительно сцены 1440×900 и расположения зданий на исходном фоне. */
+.campus-hotspot[data-street="0"]{left:29%;top:0%;width:39.5%;height:60%} /* Пульт управления, 6 этаж */
+.campus-hotspot[data-street="1"]{left:5%;top:5%;width:23.5%;height:35%} /* Без лишних слов, 1 этаж */
+.campus-hotspot[data-street="2"]{left:68.5%;top:0%;width:31%;height:36%} /* Дипломатическая миссия, 2 этаж */
+.campus-hotspot[data-street="3"]{left:27%;top:66%;width:46%;height:30%} /* Точка роста, 3 этаж */
+.campus-hotspot[data-street="4"]{left:74%;top:39%;width:26%;height:55%} /* Здесь и сейчас, 4 этаж */
+.campus-hotspot[data-street="5"]{left:0%;top:39%;width:27%;height:54%} /* Центр постдипломной жизни, 5 этаж */
+/* Этажи и подписи расположены на одном изображении, номера 0–5 — порядок обучения. */
+@media(max-width:800px){
+ #stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) main{position:relative;min-height:720px;height:720px;padding:0}
+ #stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) #view{position:absolute;left:10px;right:10px;bottom:12px;max-height:145px;padding:9px 12px}
+ #stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .cover-welcome strong{font-size:15px;line-height:18px}
+ #stage:is([data-screen="cover"],[data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .cover-welcome p{font-size:11px;line-height:15px}
+ .campus-hotspot{padding:2px;border-radius:5px}
+ .campus-hotspot .campus-floor{font-size:11px;line-height:14px;padding:4px;border-radius:4px}
+}
+</style>
+<style id="employee-card-layout-fix">
+/* Две стороны имеют одинаковый размер; оборот содержит только сведения, без прокрутки. */
+.people,#stage[data-single-employee="true"] .people{height:376px;min-height:376px;grid-auto-rows:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:visible}
+.people>.person,.people>.person.done,.people>.person.expanded,.people>.person.expanded.done{display:block;position:relative;height:100%;min-height:0;padding:0;border-width:2px;perspective:1100px;overflow:visible;text-align:left}
+.person-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d}
+.person.expanded .person-inner{transform:rotateY(180deg)}
+.person .person-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:20px;gap:14px;border-radius:13px;background:#F3F9FD;color:#17364D;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:visible}
+.person .person-front{align-items:center;justify-content:center;text-align:center}
+.person .person-back{transform:rotateY(180deg);align-items:stretch;justify-content:flex-start}
+.person .person-front .avatar{flex:0 0 136px;width:112px;height:136px;min-width:0;min-height:0;border-radius:12px;display:grid;place-items:center;font:400 12px/18px 'Golos Text',sans-serif}
+.person .avatar img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover}
+.person .person-face>strong{display:block;flex-shrink:0;font:500 18px/24px 'Exo 2',sans-serif;overflow-wrap:anywhere}
+.person .person-front>strong{font-size:20px;line-height:28px}
+.person .person-details{display:grid;gap:12px;overflow:visible;overflow-wrap:anywhere}
+.person .person-field{display:block;font:400 14px/20px 'Golos Text',sans-serif}
+.person .person-field b{display:block;margin:0 0 3px;font:500 12px/16px 'Golos Text',sans-serif;color:#526A7B}
+.person .person-field>span{display:block;color:#17364D}
+.person .person-hint{display:block;flex-shrink:0;font:400 12px/18px 'Golos Text',sans-serif;color:#007C91}
+.person .person-back>.person-hint{margin-top:auto;padding-top:2px}
+.people-nav{display:flex;align-items:center;justify-content:center;gap:16px;flex-shrink:0;margin:-12px 0 16px;color:#B0C9DD;font-size:12px;line-height:18px}
+.people-nav .button{min-height:32px;padding:3px 14px}
+#stage[data-screen="room"] .roomnote{padding:10px 14px;font-size:11px;line-height:16px}
+#stage[data-screen="room"] #view{position:relative}
+/* Сообщение о знакомстве занимает свободное место рядом с кнопкой возврата. */
+#stage[data-screen="room"] .topline .friend-toast{position:absolute;top:24px;right:24px;max-width:calc(100% - 196px);margin:0;padding:8px 10px;font-size:11px;line-height:16px}
+@media(max-width:800px){.people,#stage[data-single-employee="true"] .people{height:400px;min-height:400px;grid-auto-rows:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#stage[data-screen="room"] .topline .friend-toast{top:16px;right:16px;max-width:calc(100% - 184px)}}
+</style>
+
+<style id="floor-corridors">
+#stage[data-screen="street"] main{display:block;padding:20px 32px 24px}
+#stage[data-screen="street"] .scene{display:none}
+#stage[data-screen="street"] #view{height:100%;padding:16px 20px;gap:12px;overflow:hidden}
+#stage[data-screen="street"] .back{margin:0}
+#stage[data-screen="street"] .topline{gap:20px}
+#stage[data-screen="street"] h2{margin:2px 0;font-size:24px;line-height:30px}
+.floor-heading{display:flex;align-items:center;gap:24px;min-width:0}
+.corridor-image{display:block;width:100%;height:100%;object-fit:contain}
+.corridor-scene{flex:1;min-height:0;background:#e9f5fc;border-radius:6px;overflow:hidden}
+.floor-rooms{display:flex;gap:8px;flex-shrink:0}
+.floor-room{flex:1;min-width:0;min-height:48px;padding:8px 4px;border:1px solid #60849C;border-radius:6px;background:#103349;color:#F0F9FF;font-size:14px}
+.floor-room:hover{background:#19465d;border-color:#57DEFF}
+.floor-room.done{border-color:#94F3C3;color:#B9FFE2}
+.floor-room small{display:block;font-size:11px;color:#B0C9DD;margin-top:3px}
+#stage[data-screen="street"] .floor-instruction{margin:0;color:#B0C9DD;font-size:14px}
+@media(max-width:800px){#stage[data-screen="street"] #view{height:auto;min-height:0;overflow:visible}#stage[data-screen="street"] main{padding:16px}.floor-heading{flex-wrap:wrap;gap:10px}.corridor-scene{flex:auto}.corridor-image{height:auto}.floor-rooms{flex-wrap:wrap}.floor-room{flex:1 0 21%}}
+</style>
+<style>
+.corridor-scene{position:relative}.door-layer{position:absolute;pointer-events:none}.door-target{position:absolute;pointer-events:auto;border:2px solid transparent;border-radius:6px;background:transparent;cursor:pointer;padding:0;color:#081B2B}.door-target:hover{border-color:#57DEFF;background:#57DEFF18;box-shadow:0 0 16px #57DEFF55}.door-target:focus-visible{outline:3px solid #57DEFF;outline-offset:2px;background:#57DEFF18}.door-target.done:after{content:'✓';position:absolute;right:4px;top:4px;background:#94F3C3;border-radius:50%;width:22px;height:22px;line-height:22px;font-weight:bold}
+</style>
+<style id="office-interiors">
+#stage[data-screen="room"]{background-color:#081B2B;background-position:center;background-size:cover;background-repeat:no-repeat}
+#stage[data-screen="room"] header{background:rgba(8,27,43,.96)}
+#stage[data-screen="room"] main{display:flex;justify-content:flex-end;align-items:center}
+#stage[data-screen="room"] .scene{display:none}
+#stage[data-screen="room"] #view{flex:0 1 680px;max-width:100%;max-height:100%;min-height:720px;background:rgba(8,27,43,.92)}
+#stage[data-screen="room"][data-single-employee="true"] #view{flex-basis:520px}
+@media(max-width:800px){#stage[data-screen="room"] main{min-height:calc(100vh - 160px);padding:16px;justify-content:center}#stage[data-screen="room"] #view{flex:auto;width:100%;min-height:0;max-height:none;background:rgba(8,27,43,.88)}}
+</style>
+<style>
+#stage[data-screen="start"] #view{left:50%;right:auto;bottom:48px;transform:translateX(-50%);width:auto;max-height:none;padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+#startCourse{min-width:250px;font-size:24px;padding:20px 50px;box-shadow:0 0 35px #57deff66}
+#stage:is([data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) #view{inset:0;max-height:none;padding:0;background:none;border:0;box-shadow:none;overflow:visible;pointer-events:none}
+.intro-scene{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:28px;padding:38px 70px;box-sizing:border-box;background:linear-gradient(0deg,#03121bd9,transparent 90%)}
+.intro-hero{width:290px;height:650px;object-fit:contain;filter:drop-shadow(0 0 18px #43cfff80);animation:heroFloat 5s ease-in-out infinite}
+.intro-speech{pointer-events:auto;width:720px;max-height:690px;overflow:auto;align-self:center;padding:28px 32px;background:#081b2bf2;border:1px solid #57deff99;border-radius:18px;box-shadow:0 20px 70px #0008}
+.intro-speech h2{margin:4px 0 18px}.intro-speech p{font-size:18px;line-height:1.55;margin:0 0 15px;color:#d3eaf3}.intro-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#stage:is([data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]) .campus-hotspots{display:none}
+.campus-energy{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;display:none}
+#stage:is([data-screen="start"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"],[data-screen="cover"]) .campus-energy{display:block}
+.campus-energy i{position:absolute;width:7px;height:7px;border-radius:50%;background:#b3f9ff;box-shadow:0 0 12px 4px #39cfff;animation:campusPulse 8s linear infinite;opacity:0}
+.campus-energy i:nth-of-type(2){left:24%;animation-delay:-2s}.campus-energy i:nth-of-type(3){left:50%;animation-delay:-4s}.campus-energy i:nth-of-type(4){left:76%;animation-delay:-6s}.campus-energy i:first-of-type{left:10%}
+@keyframes campusPulse{0%{top:95%;opacity:0;transform:scale(.4)}20%,75%{opacity:.75}100%{top:20%;opacity:0;transform:translateX(90px) scale(.3)}}
+@keyframes heroFloat{50%{transform:translateY(-9px)}}
+.campus-streams{position:absolute;inset:0;width:100%;height:100%;opacity:.8;filter:drop-shadow(0 0 5px #33dfff)}
+.campus-streams path{fill:none;stroke:#9af5ff;stroke-width:2;stroke-linecap:round;stroke-dasharray:12 180;animation:streamTravel 7s linear infinite}
+.campus-streams path:nth-child(even){animation-direction:reverse;animation-duration:10s;stroke:#fff2b0}
+.campus-energy:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#76eaff20 48%,transparent 65%);transform:translateX(-100%);animation:campusSweep 12s ease-in-out infinite}
+.campus-beacon{position:absolute;border:2px solid #70eaff;border-radius:50%;box-shadow:0 0 14px #36dfff,inset 0 0 14px #36dfff;animation:beaconPulse 4s ease-out infinite;transform:scale(.65);opacity:0}
+.campus-beacon.one{left:9%;top:5%;width:120px;height:30px}.campus-beacon.two{left:43%;top:1%;width:170px;height:38px;animation-delay:-1.3s}.campus-beacon.three{left:78%;top:13%;width:100px;height:24px;animation-delay:-2.6s}
+#startCourse{animation:startGlow 3s ease-in-out infinite}
+@keyframes streamTravel{to{stroke-dashoffset:-768}}
+@keyframes campusSweep{50%,100%{transform:translateX(100%)}}
+@keyframes beaconPulse{15%{opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@keyframes startGlow{50%{box-shadow:0 0 55px #57deffaa}}
+@media(max-width:800px){.intro-scene{padding:16px 10px;gap:5px;align-items:center}.intro-hero{width:26%;height:500px}.intro-speech{width:74%;padding:18px;max-height:650px}.intro-speech p{font-size:14px}.intro-speech h2{font-size:21px}.intro-actions .button{font-size:13px;padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){.campus-energy i,.intro-hero{animation:none!important}}
+</style><style id="campus-progress-navigation">
+.campus-hotspot{overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.campus-hotspot[data-status="done"]{border:2px solid #8de6b688;box-shadow:inset 0 0 26px #63eaa52b,0 0 15px #63eaa529;background:#63eaa508}
+.campus-hotspot[data-status="done"]:hover{border-color:#a4f7cb;background:#63eaa514}
+.campus-pointer{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;animation:campusArrowFloat 2s ease-in-out infinite;filter:drop-shadow(0 0 8px #39cfff99)}
+.campus-pointer>span{white-space:nowrap;background:#082334ef;border:1px solid #57deff;border-radius:20px;padding:7px 14px;font:500 15px/20px 'IBM Plex Sans',sans-serif;color:#d9faff}
+.campus-pointer svg{width:40px;height:54px;fill:#57deff;stroke:#c7f8ff;stroke-width:1.5}
+.campus-done{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#092a23ed;border:1px solid #8de6b6;border-radius:18px;padding:7px 13px;color:#b7ffcf;font:500 14px/20px 'IBM Plex Sans',sans-serif;pointer-events:none}
+@keyframes campusArrowFloat{50%{transform:translate(-50%,10px)}}
+@media(max-width:800px){.campus-pointer{top:6px}.campus-pointer>span{padding:4px 7px;font-size:11px;line-height:15px}.campus-pointer svg{width:26px;height:35px}.campus-done{font-size:10px;line-height:14px;padding:4px 6px;bottom:5px}}
+@media(prefers-reduced-motion:reduce){.campus-pointer{animation:none}}
+</style><style id="campus-header-review">
+#stage:is([data-screen="start"],[data-screen="intro"],[data-screen="cover"],[data-screen="buildingSummary"],[data-screen="end"],[data-screen="street"]) header .logo,
+#stage:is([data-screen="start"],[data-screen="intro"],[data-screen="cover"],[data-screen="buildingSummary"],[data-screen="end"],[data-screen="street"]) #issuesButton{display:none!important}
+#stage[data-screen="street"] .floor-heading h2{display:none!important}
+@media(max-width:800px){#stage:is([data-screen="start"],[data-screen="intro"],[data-screen="cover"],[data-screen="buildingSummary"],[data-screen="end"],[data-screen="street"]) header .brand{flex-basis:100%}}
+</style><style id="proportional-screen-fit">
+html,body{height:100%!important;width:100%!important;margin:0;overflow:hidden!important}
+#frame{position:fixed!important;inset:0;overflow:hidden!important;isolation:isolate}
+#frame:before{content:'';position:absolute;inset:-35px;z-index:-1;background:var(--scene-backdrop) center/cover no-repeat;filter:blur(24px) brightness(.55);transform:scale(1.05)}
+#stage{position:absolute!important;width:1440px!important;height:900px!important;min-height:0!important;overflow:hidden!important;transform-origin:top left}
+#stage header{height:80px;min-height:80px;box-sizing:border-box;flex-wrap:nowrap;padding:0 140px 0 32px}
+#stage header .logo.course-emblem{display:grid!important;flex:0 0 46px;width:46px;height:46px;border:0;background:transparent;border-radius:50%;overflow:hidden;filter:drop-shadow(0 0 5px #57deff66)}
+.course-emblem svg,.course-emblem img{width:100%;height:100%;display:block;object-fit:contain}
+#stage header .logo.course-emblem{border-radius:0;overflow:visible}
+#stage .brand{flex:1;flex-basis:auto!important}.brand strong{font-size:20px}.metrics{width:auto;flex-wrap:nowrap}
+#stage main{height:820px!important;min-height:0!important;box-sizing:border-box}
+#stage:is([data-screen="start"],[data-screen="cover"],[data-screen="intro"],[data-screen="buildingSummary"],[data-screen="end"]){background-size:cover}
+#stage[data-screen="street"] main{padding:20px 32px 24px}
+#stage[data-screen="street"] #view{height:100%;overflow:hidden!important;padding:16px 20px}
+#stage[data-screen="street"] .floor-heading>div{display:none}
+#stage[data-screen="street"] .corridor-scene{position:relative;flex:1;min-height:0;background:#0b2638;isolation:isolate}
+.corridor-scene:before{content:'';position:absolute;inset:-20px;z-index:-1;background:var(--corridor-backdrop) center/cover;filter:blur(18px) brightness(.7)}
+#stage[data-screen="street"] .corridor-image{position:relative;width:100%;height:100%;object-fit:contain}
+#stage[data-screen="room"] main{height:820px!important;align-items:stretch}
+#stage[data-screen="room"] #view{height:100%;min-height:0!important;max-height:100%;display:block;overflow:hidden!important;box-sizing:border-box}
+.screen-fit-content{display:flex;flex-direction:column;width:100%;transform-origin:top center;min-width:0;box-sizing:border-box}
+.screen-fit-content .people{flex-shrink:0}
+#stage .intro-scene{height:100%;padding:30px 70px;gap:28px;flex-direction:row}
+#stage .intro-hero{width:290px;height:650px;flex-shrink:0}
+#stage .intro-speech{width:720px;max-height:740px;overflow:hidden!important;box-sizing:border-box}
+#stage .intro-speech p{font-size:18px;line-height:1.55}
+#stage .dialog{max-height:800px;overflow:hidden!important;box-sizing:border-box}
+#stage #view{overflow:hidden!important}
+#view,.people,.person,.intro-speech,#guideText{scrollbar-width:none}
+#stage *::-webkit-scrollbar{display:none}
+@media(max-width:800px){#stage .overlay{position:absolute;padding:24px}#stage header{padding-right:140px}#stage main{display:grid;grid-template-columns:336px minmax(0,1fr)}#stage:is([data-screen="cover"],[data-screen="intro"],[data-screen="start"],[data-screen="buildingSummary"],[data-screen="end"]) main{display:block}#stage[data-screen="street"] main{display:block}#stage[data-screen="room"] main{display:flex}#stage .scene{min-height:0}.intro-scene .intro-actions .button{font-size:16px;padding:12px 20px}}
+</style><style id="employee-balanced-layout">
+#stage[data-screen="room"] .people{display:flex!important;justify-content:space-evenly;gap:24px;width:100%;grid-template-columns:none!important}
+#stage[data-screen="room"] .people>.person{flex:1 1 0;max-width:410px;min-width:0}
+#stage .person .person-front{justify-content:flex-start;padding-top:32px}
+#stage .person .person-front>.person-hint{margin-top:auto;padding-top:12px;width:100%;border-top:1px solid #b6d7e3}
+#introContinue:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+</style><style id="employee-dossier">
+#stage[data-screen="room"] .people{position:relative}
+#stage[data-screen="room"] .people:has(>.dossier)>.person:not(.dossier){display:none!important}
+#view:has(.dossier) .people-nav{visibility:hidden}
+#stage[data-screen="room"] .people>.dossier{position:absolute;inset:0;max-width:none;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:22px;background:#f3f9fd;color:#17364d;border-radius:16px;animation:dossierOpen .25s ease-out;text-align:left;cursor:default;gap:16px}
+.dossier-body{display:block;min-height:0;flex:1}
+.dossier-portrait{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;min-width:0}
+#stage .dossier .avatar{display:grid;place-items:center;width:170px;height:190px;flex:none;border-radius:12px;background:#e3f3fb;border:1px solid #a9d8ed;overflow:hidden;font-size:13px}
+#stage .dossier .avatar img{width:100%;height:100%;object-fit:cover}
+#stage .person .avatar img{object-fit:contain}
+#stage .person .avatar{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
+#stage .person .avatar img{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.community .dossier-name{display:block;margin-top:6px;font-size:19px;line-height:1.3;color:#f0f9ff}
+#stage[data-single-employee="true"] .dossier-body{grid-template-columns:145px minmax(0,1fr);gap:18px}
+#stage[data-single-employee="true"] .dossier .avatar{width:130px;height:180px}
+#stage[data-single-employee="true"] .dossier-portrait strong{font-size:18px}
+#stage[data-single-employee="true"] .dossier-details{gap:10px}
+#stage[data-single-employee="true"] .dossier-details .person-field{font-size:14px;line-height:1.35}
+.dossier-portrait strong{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.dossier-details{display:flex;flex-direction:column;gap:16px;min-width:0;overflow-wrap:anywhere}
+.dossier-details .eyebrow{color:#007c91}
+.dossier-details .person-field{font-size:15px;line-height:1.4}
+.dossier-details .person-field b{display:block;color:#526a7b;font-size:12px;margin-bottom:4px}
+.dossier-details .person-field>span{display:block;white-space:pre-line}
+#stage .dossier-return{align-self:center;flex-shrink:0;background:#e2f4fc;color:#006b80;border-color:#83c8dd}
+@keyframes dossierOpen{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#stage .people>.dossier{animation:none}}
+</style><style id="hologram-projection">
+.employee-hologram{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.holo-rays{position:absolute;inset:0;width:1440px;height:900px;filter:drop-shadow(0 0 8px #35dfff)}
+.holo-ray{stroke-width:2;opacity:.32;animation:projectionBreath 3s ease-in-out infinite}
+.holo-ray:nth-child(2){animation-delay:-1s}.holo-ray:nth-child(3){animation-delay:-2s}
+.holo-figure{position:absolute;left:100px;top:185px;width:500px;height:560px;transform-origin:center;filter:drop-shadow(0 0 13px #46dcff99)}
+.holo-portrait{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:brightness(1.12);animation:projectionGlow 5s ease-in-out infinite}
+.holo-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 7px,#c2fcff38 8px,transparent 9px);mask-size:contain;mask-position:center bottom;mask-repeat:no-repeat;animation:scanRise 9s linear infinite;opacity:.45}
+.holo-base{position:absolute;left:160px;top:720px;width:380px;height:45px;border-radius:50%;border:2px solid #9af4ff88;box-shadow:0 0 28px #5cdcff99,inset 0 0 22px #65e8ff66;background:radial-gradient(ellipse,#8df8ff44,transparent 70%)}
+@keyframes projectionBreath{50%{opacity:.65;stroke-width:3}}
+@keyframes projectionGlow{50%{filter:brightness(1.23);opacity:.94}}
+@keyframes scanRise{to{background-position:0 -90px}}
+@media(prefers-reduced-motion:reduce){.employee-hologram *{animation:none!important}}
+</style><style id="completion-with-guide">
+ #guideText p{white-space:pre-line}
+ #dialog.with-guide{width:1120px;max-width:1120px}
+ .completion-guide{display:flex;align-items:center;gap:35px}
+ .completion-portrait{width:250px;height:490px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 0 16px #43cfff77)}
+ .completion-copy{flex:1;min-width:0}.completion-copy p{font-size:18px;line-height:1.55}
+ #courseClose:disabled{opacity:.45;cursor:not-allowed}
+ </style><style id="demo-version">
+#stage[data-screen="end"] #view{inset:auto 240px 185px;max-height:none;padding:40px;background:rgba(8,27,43,.96);pointer-events:auto}
+.demo-finish h2{font:400 34px/1.25 'Russo One',sans-serif;margin:16px 0 20px}
+.demo-finish p{font-size:20px;line-height:1.5;color:#d3eaf3;margin-bottom:28px}
+#stage .person .avatar img{object-fit:contain;padding:4px}
+</style></head>
+<body><div id="frame"><div id="stage">
+<header><div class="logo course-emblem"><img alt="Компас — навигатор по курсу" src="Изображения/Компас-навигатор.svg"></div><div class="brand"><strong id="appTitle"></strong><small id="appSubtitle"></small></div><div class="metrics"><div class="metric">Адаптация <b id="adapt">0</b> / 10</div><div class="metric">Стресс <b id="stress">50</b></div><div class="metric">Кабинеты <b id="done">0</b> / <b id="total">5</b></div></div></header>
+<main><div class="campus-energy" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="campusHotspots" class="campus-hotspots" aria-label="Выбор здания и этажа"></div><aside class="scene panel" aria-label="Дорога в компанию и приветственная арка"><div class="sun"></div><div class="hill"></div><div class="hill second"></div><div class="road"></div><div class="arch"></div><div class="figure"></div><div class="guide">🧑‍🏫</div><div id="caption" class="scene-caption"></div></aside><section id="view" class="panel" aria-live="polite"></section></main>
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true"><div class="dialog" id="dialog"></div></div>
+</div></div>
+<script>
+'use strict';
+// Повторные упоминания одного кабинета в здании объединены в одну кабинетову.
+
+// ============================================================
+// РЕДАКТИРУЕМЫЙ КОНТЕНТ
+// Тексты интерфейса, модальных окон, вопросов и карточек сотрудников
+// можно менять здесь. Структуру объектов ниже сохраняйте.
+// ============================================================
+const CONTENT = {
+  "appTitle": "Навигатор нового сотрудника",
+  "subtitle": "Демо-версия · Первое задание",
+  "coverNavigation": "Познакомьтесь со всеми сотрудниками здания «Пульт управления».",
+  "roomLead": "Выберите кабинет, чтобы познакомиться с сотрудниками.",
+  "employeeUnknown": "Имя не указано",
+  "photoPlaceholder": "Изображение отсутствует",
+  "positionPlaceholder": "Требует заполнения",
+  "responsibilitiesPlaceholder": "Требует заполнения",
+  "contactTopicsPlaceholder": "Требует заполнения",
+  "modalClose": "Закрыть",
+  "modals": {}
+};
+
+const raw=[
+  {
+    "name": "Пульт управления",
+    "floor": 6,
+    "rooms": [
+      "604|Центр решений — староста общины:1",
+      "605|Центр решений:1",
+      "606|Касса разума:2",
+      "606а|Касса разума:2",
+      "607|Касса разума:4"
+    ]
+  }
+];
+const streets=raw.map(s=>({...s,done:false,rooms:s.rooms.map(x=>{const [id,...parts]=x.split('|');const groups=parts.map(p=>{const colon=p.lastIndexOf(':');return {name:p.slice(0,colon),count:Number(p.slice(colon+1))}});return {id,groups,count:groups.reduce((n,g)=>n+g.count,0),known:new Set(),expanded:new Set(),done:false}})}));
+const employees = [
+  {
+    "id": "DIR001",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "605",
+    "community": "Центр решений",
+    "name": "Хэтэуэй Энн Жаклин",
+    "position": "Помощник директора",
+    "responsibilities": "",
+    "contactTopics": "Пока тут пусто",
+    "photo": "Изображения/Голограммы-животных/Лиса.png",
+    "animal": "Лиса"
+  },
+  {
+    "id": "DIR002",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "604",
+    "community": "Центр решений — староста общины",
+    "name": "Ривз Киану Чарльз",
+    "position": "Директор. Главный бухгалтер — заместитель директора по экономике и финансам.",
+    "responsibilities": "",
+    "contactTopics": "Готовит невероятно вкусные манты с тыквой",
+    "photo": "Изображения/Голограммы-животных/Сова.png",
+    "animal": "Сова"
+  },
+  {
+    "id": "DIR003",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "606а",
+    "community": "Касса разума",
+    "name": "Йоханссон Скарлетт Ингрид",
+    "position": "Экономист-бухгалтер",
+    "responsibilities": "",
+    "contactTopics": "Пока тут пусто",
+    "photo": "Изображения/Голограммы-животных/Панда.png",
+    "animal": "Панда"
+  },
+  {
+    "id": "DIR004",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "606а",
+    "community": "Касса разума",
+    "name": "Геллар Сара Мишель",
+    "position": "Юрисконсульт",
+    "responsibilities": "",
+    "contactTopics": "Пока тут пусто",
+    "photo": "Изображения/Голограммы-животных/Енот.png",
+    "animal": "Енот"
+  },
+  {
+    "id": "DIR005",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "606",
+    "community": "Касса разума",
+    "name": "Энистон Дженнифер Джоанна",
+    "position": "Бухгалтер",
+    "responsibilities": "",
+    "contactTopics": "Пока тут пусто",
+    "photo": "Изображения/Голограммы-животных/Кролик.png",
+    "animal": "Кролик"
+  },
+  {
+    "id": "DIR006",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "606",
+    "community": "Касса разума",
+    "name": "Буллок Сандра Аннетт",
+    "position": "Бухгалтер",
+    "responsibilities": "",
+    "contactTopics": "Знает все о декоративных хвойных растенях",
+    "photo": "Изображения/Голограммы-животных/Кот.png",
+    "animal": "Кот"
+  },
+  {
+    "id": "DIR007",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "607",
+    "community": "Касса разума",
+    "name": "Хэнкс Томас Джеффри",
+    "position": "Экономист-бухгалтер",
+    "responsibilities": "",
+    "contactTopics": "Пока тут пусто",
+    "photo": "Изображения/Голограммы-животных/Собака.png",
+    "animal": "Собака"
+  },
+  {
+    "id": "DIR008",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "607",
+    "community": "Касса разума",
+    "name": "Питт Уильям Брэдли",
+    "position": "Экономист-бухгалтер",
+    "responsibilities": "",
+    "contactTopics": "Пока тут пусто",
+    "photo": "Изображения/Голограммы-животных/Выдра.png",
+    "animal": "Выдра"
+  },
+  {
+    "id": "DIR009",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "607",
+    "community": "Касса разума",
+    "name": "Ди Каприо Леонардо Вильгельм",
+    "position": "Зам главного бухгалтера",
+    "responsibilities": "",
+    "contactTopics": "Пока тут пусто",
+    "photo": "Изображения/Голограммы-животных/Коала.png",
+    "animal": "Коала"
+  },
+  {
+    "id": "DIR010",
+    "building": "Пульт управления",
+    "floor": 6,
+    "cabinet": "607",
+    "community": "Касса разума",
+    "name": "Дауни Роберт Джон",
+    "position": "Зам. главного бухгалтера",
+    "responsibilities": "",
+    "contactTopics": "Пока тут пусто",
+    "photo": "Изображения/Голограммы-животных/Пингвин.png",
+    "animal": "Пингвин"
+  }
+];
+for(const s of streets)for(const r of s.rooms)if(r.id==='столовая'){r.skipEntry=true;r.done=true;}
+const total=streets.reduce((n,s)=>n+s.rooms.length,0);
+const state={screen:'start',street:0,room:0,adapt:0};
+let mentorShown=false,coverFeedback='';
+// Итог здания выводим у заголовка, не закрывая последнюю карточку модальным окном.
+let streetNotice=null,courseFinished=false;
+// Уведомление не создаёт модальное окно и само исчезает через 5 секунд.
+let friendNotice=null,friendNoticeTimer=null;
+function showFriendNotice(street,room){friendNotice={street,room};clearTimeout(friendNoticeTimer);friendNoticeTimer=setTimeout(()=>{friendNotice=null;const el=$('friendNotice');if(el)el.remove()},5000)}
+const $=id=>document.getElementById(id);
+function fit(){const k=Math.min(window.innerWidth/1440,window.innerHeight/900);const stage=$('stage');stage.style.width='1440px';stage.style.height='900px';stage.style.setProperty('transform','scale('+k+')','important');stage.style.setProperty('left',((window.innerWidth-1440*k)/2)+'px','important');stage.style.setProperty('top',((window.innerHeight-900*k)/2)+'px','important');}
+window.addEventListener('resize',fit);fit();
+function countDone(){return streets.reduce((n,s)=>n+s.rooms.filter(r=>r.done).length,0)}
+function update(){$('stage').style.backgroundImage='';$('stage').dataset.screen=state.screen;delete $('stage').dataset.singleEmployee;$('appTitle').textContent=CONTENT.appTitle;$('appSubtitle').textContent=CONTENT.subtitle.replace(/\s*[·,]?\s*(?:шесть|\d+)\s+здани[йяе]/gi,'');const finished=countDone();$('done').textContent=finished;$('total').textContent=total;$('stress').textContent=(total-finished)*10;$('adapt').textContent=state.adapt;
+ const captions={cover:'Путь начинается у приветственной арки. Наставник направит сотрудника дальше.',street:'Каждый кабинет в здании — отдельная кабинет. Повтор одного кабинета означает одну кабинетову.',room:'Вы внутри кабинеты. Её уникальный лофт-дизайн и образы сотрудников ещё не предоставлены.'};$('caption').textContent=captions[state.screen];
+ if(state.screen==='start')renderStart();else if(state.screen==='intro')renderIntro();else if(state.screen==='buildingSummary')renderBuildingSummary();else if(state.screen==='cover')renderCover();else if(state.screen==='street')renderStreet();else if(state.screen==='room')renderRoom();else renderEnd()}
+
+const guideImage='Изображения/Проводница.png';
+function renderStart(){
+ $('campusHotspots').innerHTML='';
+ $('view').innerHTML='<button type="button" class="button" id="startCourse">Начать →</button>';
+ $('startCourse').onclick=()=>{state.screen='intro';update();speakGuide()};
+}
+function guideParagraphs(){
+ const copy=guideContext==='building'?guideCopy.buildings[0]:guideCopy.intro;
+ return copy.body.split(/\n+/).filter(Boolean);
+}
+const guideCopy={"intro":{"id":"INTRO","where":"Начало курса","title":"Добро пожаловать!","body":"Рада приветствовать тебя, коллега! Я проводник по университету и помогу тебе познакомиться с его сотрудниками.\n\nЭто демо-версия welcome-курса. Тебе предстоит пройти первое здание — «Пульт управления». Посети все пять кабинетов и открой десять досье, чтобы узнать, кто чем занимается.\n\nПосле знакомства со всеми сотрудниками я подведу итог. На этом демо-версия завершится.","button":"К первому зданию →","note":"Речь озвучивается и показывается синхронно."},"buildings":[{"id":"BUILDING_1","where":"После здания «Пульт управления»","title":"Пульт управления","body":"Поздравляю! Ты прошёл первое и самое важное здание - Пульт управления. Тут кабинеты директора и бухгалтерии. Если ты был внимателен, то заметил, что это шестой этаж в нашем реальном здании. И ты тут уже был при трудоустройстве.\n\nНа этом демо-версия welcome-курса завершена. Спасибо за знакомство!","button":"Завершить демо →","note":"Заключительная речь демо-версии."}]};
+let guideContext="intro";
+function guideNextButton(){return $("introContinue")||$("courseClose")}
+let guideRun=0,guideReadingTimer=null,guideWatchdog=null,guideComplete=false;
+function finishGuide(){guideComplete=true;const button=guideNextButton();if(button)button.disabled=false;}
+function readGuide(){
+ stopGuide();guideComplete=false;const button=guideNextButton();if(button)button.disabled=true;revealGuideText();
+ let seconds=Math.ceil(guideParagraphs().join(' ').split(/\s+/).length/3);
+ const tick=()=>{const status=$('guideSpeechStatus');if(status)status.textContent=seconds>0?'Время для чтения: '+seconds+' сек.':(guideContext==='building'?'Текст прочитан. Можно завершить демо.':'Текст прочитан. Можно перейти к первому зданию.');if(seconds--<=0){clearInterval(guideReadingTimer);guideReadingTimer=null;finishGuide();}};
+ tick();guideReadingTimer=setInterval(tick,1000);
+}
+function revealGuideText(){const el=$('guideText');if(el)el.innerHTML=guideParagraphs().map(p=>'<p>'+p+'</p>').join('');}
+function stopGuide(){guideRun++;clearTimeout(guideWatchdog);guideWatchdog=null;clearInterval(guideReadingTimer);guideReadingTimer=null;if('speechSynthesis' in window)speechSynthesis.cancel();const el=$('guideSpeechStatus');if(el)el.textContent='';}
+function speakGuide(){
+ stopGuide();guideComplete=false;const button=guideNextButton();if(button)button.disabled=true;const run=guideRun,status=$('guideSpeechStatus'),text=$('guideText');
+ if(!('speechSynthesis' in window)){readGuide();return;}
+ if(text)text.innerHTML='';
+ const phrases=guideParagraphs().flatMap((p,paragraph)=>(p.match(/[^.!?]+(?:[.!?]+|$)/g)||[p]).map(sentence=>({sentence:sentence.trim(),paragraph}))).filter(item=>item.sentence);
+ const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ru'));
+ const voice=voices.find(v=>/svetlana|светлана|dariya|дария|irina|ирина|female|жен/i.test(v.name))||voices.find(v=>/google|microsoft/i.test(v.name))||voices[0];
+ function next(index){
+  if(run!==guideRun||!$('guideText'))return;
+  if(index>=phrases.length){if(status)status.textContent='Речь завершена';finishGuide();return;}
+  const item=phrases[index],utterance=new SpeechSynthesisUtterance(item.sentence.replace(/(?<!\p{L})кафедр(?!\p{L})/giu,'ка\u0301федр'));utterance.lang='ru-RU';utterance.rate=.9;utterance.pitch=1.13;utterance.volume=.9;if(voice)utterance.voice=voice;
+  let paragraph,prior='';
+  utterance.onstart=()=>{if(run!==guideRun)return;clearTimeout(guideWatchdog);guideWatchdog=null;if(status)status.textContent='Проводница говорит…';if(!text)return;paragraph=text.querySelector('[data-paragraph="'+item.paragraph+'"]');if(!paragraph){paragraph=document.createElement('p');paragraph.dataset.paragraph=item.paragraph;text.appendChild(paragraph);}prior=paragraph.textContent;paragraph.textContent=prior+(prior?' ':'')+item.sentence;paragraph.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  utterance.onend=()=>{if(run!==guideRun)return;clearTimeout(guideWatchdog);guideWatchdog=null;if(paragraph)paragraph.textContent=prior+(prior?' ':'')+item.sentence;next(index+1);};
+  utterance.onerror=event=>{if(run!==guideRun||['canceled','interrupted'].includes(event.error))return;readGuide();};
+  guideWatchdog=setTimeout(()=>{if(run===guideRun)readGuide();},6000);speechSynthesis.speak(utterance);
+ }
+ next(0);
+}
+function renderIntro(){
+ guideContext="intro";
+ $('campusHotspots').innerHTML='';
+ $('view').innerHTML=`<div class="intro-scene"><img class="intro-hero" src="${guideImage}" alt="Голографическая проводница по университету"><div class="intro-speech"><div class="eyebrow">Ваш проводник</div><h2>Добро пожаловать!</h2><div id="guideText" aria-live="off"></div><div class="intro-actions"><button class="button" id="introContinue">К зданиям →</button><button class="button secondary" id="introReplay">Повторить речь</button><button class="button secondary" id="introStop">Без звука</button></div><small id="guideSpeechStatus" role="status"></small></div></div>`;
+ document.querySelector('.intro-speech h2').textContent=guideCopy.intro.title;$('introContinue').textContent=guideCopy.intro.button;
+ $('introContinue').disabled=true;
+ $('introContinue').onclick=()=>{if(!guideComplete)return;stopGuide();mentorShown=true;state.screen='cover';update()};
+ $('introReplay').onclick=speakGuide;$('introStop').textContent='Читать текст';$('introStop').onclick=readGuide;
+}
+window.addEventListener('pagehide',stopGuide);
+
+
+function renderBuildingSummary(){
+ stopGuide();renderIntro();guideContext='building';
+ const s=streets[state.street],copy=guideCopy.buildings[state.street];
+ document.querySelector('.intro-speech .eyebrow').textContent='Здание '+(state.street+1)+' из '+streets.length+' · Пройдено';
+ document.querySelector('.intro-speech h2').textContent=copy.title;
+ $('introContinue').textContent=copy.button;
+ $('introContinue').onclick=()=>{if(!guideComplete)return;stopGuide();s.summaryPending=false;courseFinished=true;state.screen='end';streetNotice=null;update()};
+ speakGuide();
+}
+
+
+
+
+function renderEnd(){
+ $('campusHotspots').innerHTML='';
+ $('view').innerHTML='<div class="demo-finish"><div class="eyebrow">Первое задание пройдено</div><h2>Демо-версия завершена</h2><p>Вы посетили все пять кабинетов здания «Пульт управления», познакомились с десятью персонажами и прослушали речь проводницы.</p><button type="button" class="button" id="restartDemo">Пройти демо ещё раз</button></div>';
+ $('restartDemo').onclick=()=>{stopGuide();clearTimeout(friendNoticeTimer);streets.forEach(s=>{s.done=false;s.summaryPending=false;s.rooms.forEach(r=>{r.known.clear();r.expanded.clear();r.done=false;r.cardPage=0})});Object.assign(state,{screen:'start',street:0,room:0,adapt:0});friendNotice=null;streetNotice=null;courseFinished=false;coverFeedback='';mentorShown=false;guideComplete=false;$('overlay').classList.add('hidden');update();};
+}
+function unlockedBuildingIndex(){
+  const firstOpen=nextCampusBuilding();
+  return firstOpen===-1?streets.length-1:firstOpen;
+}
+// На обложке кликабельны сами шесть нарисованных зданий — отдельной карты нет.
+function nextCampusBuilding(){
+  const candidates=streets.map((s,i)=>!s.done||quick.some(q=>q.street===i&&!q.solved)?i:-1).filter(i=>i>=0);
+  return candidates.length?Math.min(...candidates):-1;
+}
+function renderCover(){
+  $('view').innerHTML='<div class="cover-welcome">'+(coverFeedback?'<p class="cover-feedback" role="status">'+coverFeedback+'</p>':'<p>Демо-версия: войдите в здание «Пульт управления» и познакомьтесь со всеми сотрудниками пяти кабинетов.</p>')+'</div>';
+  const target=nextCampusBuilding(),unlocked=unlockedBuildingIndex();
+  $('campusHotspots').innerHTML=streets.map((s,i)=>{
+    const locked=i>unlocked,status=s.done?'done':locked?'locked':'available';
+    const current=i===target;
+    const instruction=current?'Вам сюда':s.done?'Пройдено':locked?'Сначала завершите предыдущее здание':'Открыть здание';
+    const marker=current?'<span class="campus-pointer" aria-hidden="true"><span>Вам сюда</span><svg viewBox="0 0 48 64"><path d="M16 4h16v28h11L24 58 5 32h11Z"/></svg></span>':'';
+    const badge=s.done?'<span class="campus-done" aria-hidden="true">✓ Пройдено</span>':'';
+    return '<button type="button" class="campus-hotspot" data-street="'+i+'" data-status="'+status+'"'+(current?' aria-current="step"':'')+' title="'+s.name+': '+instruction+'" aria-label="'+s.name+': '+instruction+'">'+marker+badge+'</button>';
+  }).join('');
+  $('campusHotspots').querySelectorAll('[data-street]').forEach(button=>button.onclick=()=>enterBuilding(Number(button.dataset.street)));
+}
+
+function enterBuilding(index){
+  const unlocked=unlockedBuildingIndex();
+  if(!Number.isInteger(index)||index<0||index>=streets.length)return;
+  if(index>unlocked){
+    coverFeedback=`Здание «${streets[index].name}» пока закрыто. Сначала завершите «${streets[unlocked].name}».`;
+    renderCover();return;
+  }
+  coverFeedback='';state.street=index;streetNotice=null;
+  resetStreetForReview(index);
+  state.screen='street';update();
+  
+}
+const corridorImages=["Изображения/Коридор-01.png"];
+function renderStreet(){
+const s=streets[state.street];const rooms=[...s.rooms].sort((a,b)=>String(a.id).localeCompare(String(b.id),'ru',{numeric:true}));
+const zones=[[[.12,.29,.105,.50],[.28,.29,.11,.50],[.445,.29,.105,.50],[.61,.29,.11,.50],[.78,.29,.11,.50]],[[.03,.22,.19,.68],[.78,.22,.19,.68]],Array.from({length:8},(_,i)=>[.045+i*.115,.35,.095,.34]),[[.06,.22,.21,.61],[.73,.22,.21,.61]],Array.from({length:7},(_,i)=>[.03+i*.14,.31,.12,.45]),Array.from({length:6},(_,i)=>[.09+i*.148,.30,.12,.46])][state.street];
+$('view').innerHTML=`<div class="topline"><div class="floor-heading"><button class="button secondary" id="back">← К зданиям</button><div><h2>${s.name}</h2></div></div><span class="pill">${s.rooms.filter(r=>r.done).length} / ${s.rooms.length} кабинетов</span></div><div class="corridor-scene"><img class="corridor-image" src="${corridorImages[state.street]}" alt="Коридор здания «${s.name}»"><nav class="door-layer" aria-label="Двери кабинетов">${rooms.map((r,i)=>{const z=zones[i];const label=r.id==='столовая'?'Столовая':'Кабинет '+r.id;return `<button class="door-target ${r.done?'done':''}" ${r.skipEntry?'disabled aria-disabled="true"':''} data-room="${s.rooms.indexOf(r)}" aria-label="${label}${r.done?' — изучен':''}" title="${label}" style="left:${z[0]*100}%;top:${z[1]*100}%;width:${z[2]*100}%;height:${z[3]*100}%"></button>`}).join('')}</nav></div><p class="floor-instruction">Нажмите на дверь, чтобы войти в кабинет.</p>`;
+const img=document.querySelector('.corridor-image'),layer=document.querySelector('.door-layer'),scene=document.querySelector('.corridor-scene');
+const align=()=>{if(!img.naturalWidth)return;const w=scene.clientWidth,h=scene.clientHeight,k=Math.min(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k;Object.assign(layer.style,{left:(w-iw)/2+'px',top:(h-ih)/2+'px',width:iw+'px',height:ih+'px'})};
+if(window.floorObserver)window.floorObserver.disconnect();window.floorObserver=new ResizeObserver(align);window.floorObserver.observe(scene);img.onload=align;align();
+$('back').onclick=()=>{if(s.summaryPending){state.screen='buildingSummary';update();return;}state.screen='cover';streetNotice=null;update();offerQuick();maybeFinish()};document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{state.room=+b.dataset.room;state.screen='room';update()})
+}
+function employeePageSize(){return window.innerWidth<=480?1:window.innerWidth<=800?2:3}
+function employeeText(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function employeeBanner(r,people){
+ const person=people.find(p=>r.expanded.has(p.localId));
+ return r.groups.map(g=>'<b>'+employeeText(g.name)+'</b> · '+g.count+' чел.').join(' &nbsp; / &nbsp; ')+(person?'<strong class="dossier-name">'+employeeText(person.name)+'</strong>':'');
+}
+function employeeCard(p,r){
+ const expanded=r.expanded.has(p.localId),rawName=p.name||'';
+ const name=employeeText(/^сотрудник(?:\s|$|[—-])/iu.test(rawName)||!rawName?'Фамилия Имя Отчество':rawName);
+ const photo=p.photo?'<img src="'+employeeText(p.photo)+'" alt="'+employeeText(p.animal)+' — персонаж '+name+'">':employeeText(CONTENT.photoPlaceholder);
+ const fields=[['Должность',p.position],['Обо мне',p.contactTopics]];
+ if(expanded)return '<article class="person dossier expanded '+(r.known.has(p.localId)?'done':'')+'" data-person="'+p.localId+'" aria-label="Досье: '+name+'"><div class="dossier-body"><div class="dossier-details"><div class="eyebrow">Досье сотрудника</div>'+fields.map(([label,value])=>'<div class="person-field"><b>'+label+'</b><span>'+employeeText(value)+'</span></div>').join('')+'</div></div><button type="button" class="button secondary dossier-return" data-close-person="'+p.localId+'">Закрыть досье</button></article>';
+ return '<button type="button" class="person '+(r.known.has(p.localId)?'done':'')+'" data-person="'+p.localId+'" aria-expanded="false" aria-label="'+name+': открыть досье"><span class="person-inner"><span class="person-face person-front"><span class="avatar">'+photo+'</span><strong>'+name+'</strong><span class="person-hint">Досье (жми)</span></span></span></button>';
+}
+
+const officeImages=["Изображения/Кабинет-01.jpg","Изображения/Кабинет-02.png","Изображения/Кабинет-03.png","Изображения/Кабинет-04.png"];
+function renderRoom(){
+ const roomKey=state.street+':'+state.room;
+ const sameRoom=$('view').dataset.peopleRoom===roomKey;
+ const previous=sameRoom?new Map([...$('view').querySelectorAll('[data-person]')].map(b=>[b.dataset.person,b.classList.contains('expanded')])):new Map();
+ const focused=sameRoom?document.activeElement?.dataset.person:undefined;
+ const s=streets[state.street],r=s.rooms[state.room];
+ // Главный ключ привязки — здание + кабинет. Не фильтруем по названию подразделения:
+ // расхождение формулировки подразделения не должно скрывать карточку сотрудника.
+ const people=employees
+   .filter(e=>e.building===s.name&&String(e.cabinet)===String(r.id))
+   .map(e=>({...e,localId:0}));
+ // Защитный fallback: если в реестре нет нужной записи,
+ // интерфейс всё равно покажет нужное по ТЗ число карточек с явным заполнителем.
+ if(people.length<r.count){
+   const missing=r.count-people.length;
+   for(let i=0;i<missing;i++){
+     people.push({id:`MISSING-${s.floor}-${r.id}-${i+1}`,building:s.name,floor:s.floor,cabinet:r.id,
+       community:'Требует привязки',name:'Сотрудник — данные не заполнены',
+       position:CONTENT.positionPlaceholder,responsibilities:CONTENT.responsibilitiesPlaceholder,
+       contactTopics:CONTENT.contactTopicsPlaceholder,photo:'',localId:0});
+   }
+ }
+ $('stage').dataset.singleEmployee=String(people.length===1);
+ const officeType=people.length===1?0:people.length<=3?1:people.length<=4?2:3;
+ $('stage').dataset.officeType=officeType;
+ $('stage').style.backgroundImage=`url("${officeImages[officeType]}")`;
+ people.forEach((person,index)=>person.localId=index);
+ const pageSize=employeePageSize(),pageCount=Math.ceil(people.length/pageSize);
+ r.cardPage=Math.max(0,Math.min(r.cardPage||0,pageCount-1));
+ const firstPerson=r.cardPage*pageSize,visiblePeople=people.slice(firstPerson,firstPerson+pageSize);
+ // Если записей в реестре больше, чем ожидаемая численность, показываем все записи,
+ // а не обрезаем список: это помогает заметить ошибку в данных и не терять сотрудника.
+ $('view').innerHTML=`<button class="button secondary back" id="back">← К зданию</button><div class="topline"><div><div class="eyebrow">${s.name} · ${s.floor} этаж</div>${streetNotice===state.street?'<span class="friend-toast" role="status">✓ Здание изучено · Адаптация +10</span>':''}${friendNotice&&friendNotice.street===state.street&&friendNotice.room===state.room&&!streetNotice?'<span class="friend-toast" id="friendNotice" role="status">✓ Кабинет пройден · Стресс −10</span>':''}<h2>${r.id==='столовая'?'Столовая':'Кабинет '+r.id}</h2></div><span class="pill">${r.known.size} / ${r.count} знакомы</span></div><div class="community">${employeeBanner(r,people)}</div><div class="people">${visiblePeople.map(p=>employeeCard(p,r)).join('')}</div>${pageCount>1?`<nav class="people-nav" aria-label="Сотрудники кабинета"><button class="button secondary" data-people-page="${r.cardPage-1}" ${r.cardPage===0?'disabled':''} aria-label="Предыдущие сотрудники">←</button><span>${firstPerson+1}–${Math.min(firstPerson+pageSize,people.length)} из ${people.length}</span><button class="button secondary" data-people-page="${r.cardPage+1}" ${r.cardPage===pageCount-1?'disabled':''} aria-label="Следующие сотрудники">→</button></nav>`:''}`;
+ if(s.summaryPending)$('back').textContent='Завершить здание →';$('back').onclick=()=>{state.screen=s.summaryPending?'buildingSummary':'street';update()};
+ document.querySelectorAll('button[data-person]').forEach(b=>b.onclick=()=>{openEmployeeDossier(+b.dataset.person,b);document.querySelector('[data-close-person]')?.focus({preventScroll:true})});document.querySelectorAll('[data-close-person]').forEach(b=>b.onclick=()=>{const id=+b.dataset.closePerson;togglePerson(id);document.querySelector('button[data-person="'+id+'"]')?.focus({preventScroll:true})});
+ $('view').dataset.peopleRoom=roomKey;
+ $('view').querySelectorAll('[data-people-page]').forEach(b=>b.onclick=()=>{r.cardPage=Number(b.dataset.peoplePage);renderRoom()});
+ $('view').querySelectorAll('[data-person]').forEach(b=>{
+   const expanded=b.classList.contains('expanded');
+   
+   if(b.dataset.person===focused)b.focus({preventScroll:true});
+ })
+}
+// Раскрытие каждой карточки хранится отдельно от знакомства и не закрывает другие карточки.
+function togglePerson(i){const r=streets[state.street].rooms[state.room];if(r.expanded.has(i)){r.expanded.delete(i);renderRoom();return}r.expanded.clear();r.expanded.add(i);if(!r.known.has(i)){meet(i)}else{renderRoom()}}
+function meet(i){const s=streets[state.street],r=s.rooms[state.room];if(r.known.has(i))return;r.known.add(i);const becameFriends=r.known.size===r.count&&!r.done;if(becameFriends){r.done=true;showFriendNotice(state.street,state.room)}if(s.rooms.every(x=>x.done)&&!s.done){s.done=true;state.adapt=Math.min(100,state.adapt+10);streetNotice=state.street;s.summaryPending=true;quick.filter(q=>q.street===state.street&&q.needsReview).forEach(q=>q.reviewed=true)}update()}
+// При повторном входе после ошибочного быстродействия обнуляем все кабинеты здания и снимаем прежний бонус здания.
+function resetStreetForReview(index){const s=streets[index];if(!s.done||!quick.some(q=>q.street===index&&q.needsReview&&!q.reviewed))return;s.done=false;state.adapt=Math.max(0,state.adapt-10);s.rooms.forEach(r=>{r.done=false;r.known.clear();r.expanded.clear()});friendNotice=null;clearTimeout(friendNoticeTimer)}
+// Победа только после знакомства со всеми сотрудниками и верных ответов на все четыре вопроса.
+function maybeFinish(){}
+
+function modal(title,body){$('dialog').innerHTML=`<h2>${title}</h2>${body}<div class="actions"><button class="button" id="closeDialog">${CONTENT.modalClose}</button></div>`;$('overlay').classList.remove('hidden');$('closeDialog').onclick=()=>{$('overlay').classList.add('hidden');if(state.screen==='cover'){offerQuick();maybeFinish()}}}
+
+// Быстродействия привязаны только к изученным зданием; формулировки и ответы — из переданного задания.
+// Редактируемые тексты четырёх быстрых вопросов находятся в массиве quick ниже.
+const quick=[];
+let activeQuick=null,quickInterval=null,quickTimeout=null;
+// В обычном маршруте берём случайный доступный вопрос; на последней здании показываем все оставшиеся до конца курса.
+function offerQuick(){if(activeQuick||!$('overlay').classList.contains('hidden'))return;const eligible=quick.filter(q=>streets[q.street].done&&!q.solved&&(!q.shown||q.needsReview&&q.reviewed));if(!eligible.length)return;const q=eligible[Math.floor(Math.random()*eligible.length)];q.shown=true;q.reviewed=false;showQuick(q)}
+// Отсчёт 5 секунд начинается после отображения вариантов; закрытие/повторный ответ не начисляют бонус.
+function showQuick(q){activeQuick=q;let remaining=5;$('dialog').innerHTML=`<h2>${CONTENT.quickTitlePrefix} ${q.id}</h2><p class="quick-timer" id="quickTimer">Осталось: 5 с</p><div class="quick-question">${q.question}</div><div class="quick-options">${q.options.map((text,i)=>`<button class="button" data-answer="${i}">${text}</button>`).join('')}</div>`;$('overlay').classList.remove('hidden');document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finishQuick(q,+b.dataset.answer));quickInterval=setInterval(()=>{remaining--;const label=$('quickTimer');if(label)label.textContent=`Осталось: ${remaining} с`;if(remaining<=0)finishQuick(q,null)},1000)}
+function finishQuick(q,choice){if(activeQuick!==q)return;clearInterval(quickInterval);quickInterval=null;activeQuick=null;const correct=choice===q.correct;if(correct){q.needsReview=false;q.solved=true;state.adapt=Math.min(100,state.adapt+10)}else{q.needsReview=true;q.reviewed=false}update();const resultModal=correct?CONTENT.modals.quickCorrect:(choice===null?CONTENT.modals.quickTimeout:CONTENT.modals.quickWrong);$('dialog').innerHTML=`<h2>${resultModal.title}</h2>${resultModal.body}${correct?'':`<div class="note">Вернитесь в здание «${streets[q.street].name}» и заново познакомьтесь со всеми сотрудниками его кабинетов, затем повторите вопрос. Конкретный кабинет для повторения и текст подсказки можно заполнить отдельно.</div>`}<div class="actions"><button class="button" id="quickClose">Продолжить</button></div>`;$('overlay').classList.remove('hidden');$('quickClose').onclick=()=>{$('overlay').classList.add('hidden');if(state.screen==='cover'){offerQuick();maybeFinish()}}}
+let currentEmployeePageSize=employeePageSize();
+window.addEventListener('resize',()=>{const size=employeePageSize();if(size!==currentEmployeePageSize){currentEmployeePageSize=size;if(state.screen==='room')renderRoom()}});
+update();
+</script>
+
+<script>(()=>{
+ let queued=false;
+ function scaleContents(panel){
+   if(!panel||!panel.clientHeight)return;
+   let inner=panel.querySelector(':scope > .screen-fit-content');
+   if(!inner){inner=document.createElement('div');inner.className='screen-fit-content';while(panel.firstChild)inner.appendChild(panel.firstChild);panel.appendChild(inner);}
+   inner.style.transform='none';inner.style.height='auto';
+   const css=getComputedStyle(panel),height=panel.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom);
+   const natural=Math.max(inner.scrollHeight,inner.getBoundingClientRect().height/Math.min(innerWidth/1440,innerHeight/900));
+   const scale=Math.min(1,height/Math.max(1,natural));
+   inner.style.transform='scale('+scale+')';
+   inner.style.marginBottom=(natural*(scale-1))+'px';
+ }
+ function apply(){
+   queued=false;
+   const stage=document.getElementById('stage'),view=document.getElementById('view');if(!stage||!view)return;
+   const image=document.querySelector('.corridor-image');
+   let backdrop=getComputedStyle(stage).backgroundImage;
+   if(stage.dataset.screen==='street'&&image){backdrop='url("'+image.src+'")';document.querySelector('.corridor-scene').style.setProperty('--corridor-backdrop',backdrop);}
+   if(backdrop&&backdrop!=='none')document.getElementById('frame').style.setProperty('--scene-backdrop',backdrop);
+   if(stage.dataset.screen==='room'||stage.dataset.screen==='end')scaleContents(view);
+   if(['intro','buildingSummary'].includes(stage.dataset.screen))scaleContents(document.querySelector('.intro-speech'));
+   if(!document.getElementById('overlay').classList.contains('hidden'))scaleContents(document.getElementById('dialog'));
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(apply);}}
+ new MutationObserver(schedule).observe(document.getElementById('stage'),{childList:true,subtree:true,characterData:true});
+ addEventListener('resize',schedule);document.addEventListener('load',schedule,true);schedule();
+})();
+</script><script>(()=>{
+ let active='',origin=null;
+ const stage=document.getElementById('stage');
+ const position=rect=>{const s=stage.getBoundingClientRect(),k=s.width/1440;return {x:(rect.x-s.x)/k,y:(rect.y-s.y)/k,w:rect.width/k,h:rect.height/k};};
+ window.openEmployeeDossier=(id,button)=>{const image=button.querySelector('img');origin=image?position(image.getBoundingClientRect()):null;togglePerson(id);};
+ function sync(){
+  const room=state.screen==='room'?streets[state.street].rooms[state.room]:null;
+  const list=room?employees.filter(p=>p.building===streets[state.street].name&&String(p.cabinet)===String(room.id)):[];
+  const person=list.find((p,i)=>room.expanded.has(i));
+  const id=person?.photo?person.id:'';
+  if(id===active)return;
+  document.getElementById('employeeHologram')?.remove();active=id;
+  if(!id){origin=null;return;}
+  const layer=document.createElement('div');layer.id='employeeHologram';layer.className='employee-hologram';layer.setAttribute('aria-hidden','true');
+  const edge=position(document.querySelector('.people').getBoundingClientRect());
+  const x=edge.x,y=edge.y+edge.h*.5;
+  layer.innerHTML='<svg class="holo-rays" viewBox="0 0 1440 900"><defs><linearGradient id="holoBeam"><stop stop-color="#5eeaff" stop-opacity="0"/><stop offset="1" stop-color="#77f1ff" stop-opacity=".3"/></linearGradient></defs><path d="M'+x+' '+y+' L215 260 L215 735 Z" fill="url(#holoBeam)"/><g fill="none" stroke="#8af4ff"><path class="holo-ray" d="M'+x+' '+(y-18)+' L305 285"/><path class="holo-ray" d="M'+x+' '+y+' L235 510"/><path class="holo-ray" d="M'+x+' '+(y+18)+' L310 725"/></g><circle cx="'+x+'" cy="'+y+'" r="8" fill="#c2fcff"/></svg><div class="holo-base"></div><div class="holo-figure"><img class="holo-portrait" alt=""><div class="holo-scan"></div></div>';
+  const image=layer.querySelector('img');image.src=person.photo;
+  layer.querySelector('.holo-scan').style.maskImage='url("'+person.photo+'")';
+  stage.append(layer);
+  if(origin&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const target=position(image.getBoundingClientRect()),dx=origin.x+origin.w/2-target.x-target.w/2,dy=origin.y+origin.h/2-target.y-target.h/2;
+   layer.querySelector('.holo-figure').animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+origin.w/target.w+')',opacity:.5},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:850,easing:'cubic-bezier(.2,.75,.2,1)'});
+  }
+  origin=null;
+ }
+ const roomRender=renderRoom;renderRoom=function(){roomRender();sync();};
+ const updateScreen=update;update=function(){updateScreen();sync();};
+})();
+</script></body></html>

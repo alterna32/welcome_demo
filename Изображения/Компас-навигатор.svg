@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>Компас — навигатор по курсу</title>
+  <defs>
+    <linearGradient id="rim" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BDF7FF"/>
+      <stop offset=".5" stop-color="#57DEFF"/>
+      <stop offset="1" stop-color="#208EBB"/>
+    </linearGradient>
+    <linearGradient id="needle" x1="45" y1="16" x2="19" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ECFDFF"/>
+      <stop offset=".5" stop-color="#57DEFF"/>
+      <stop offset="1" stop-color="#1778A5"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="32" cy="32" r="24" fill="#103349" fill-opacity=".65" stroke="url(#rim)" stroke-width="2"/>
+  <circle cx="32" cy="32" r="18.5" stroke="#57DEFF" stroke-opacity=".3"/>
+  <path d="M32 9V14M32 50V55M9 32H14M50 32H55" stroke="#BDF7FF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M16 16L19 19M45 45L48 48M16 48L19 45M45 19L48 16" stroke="#57DEFF" stroke-opacity=".5" stroke-linecap="round"/>
+  <path d="M46 17L36.5 36.5L18 47L27.5 27.5L46 17Z" fill="url(#needle)" stroke="#BDF7FF" stroke-width="1.4" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M46 17L32 32L18 47L27.5 27.5L46 17Z" fill="#C8F8FF" fill-opacity=".4"/>
+  <circle cx="32" cy="32" r="3" fill="#EAFDFF" stroke="#238FB7"/>
+</svg>
